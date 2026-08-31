@@ -9,10 +9,6 @@ them, and lets you take a session over and type into it for a better experience.
 It is a personal tool that runs on your own machine and talks to your own phone over your own
 network. It is not a hosted service and has no multi-user model: one shared secret, one herd.
 
-<p align="center">
-  <img src="docs/screenshot.png" width="340" alt="Crook on a phone: an agent transcript with tool cards, and a permission prompt asking to run the repository checks." />
-</p>
-
 > **Project status:** Experimental and source-only. There are no stable releases or compatibility
 > guarantees yet; the latest `main` is the only supported version.
 
