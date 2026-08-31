@@ -1,10 +1,10 @@
 # Crook
 
-Watch and steer your coding agents from your phone.
+Herd your herdr agents from your phone
 
-Crook is a PWA and a local gateway that put the agents running on your desk machine — Claude Code
-and OpenCode, in Herdr panes or launched by Crook itself — on a phone. It shows what each agent is doing, answers the permission prompts and questions that stop
-them, and lets you take a session over and type into it from somewhere else.
+Crook is a PWA and a local gateway that put the agents running on your herdr session on a phone. 
+It shows what each agent is doing, answers the permission prompts and questions that stop
+them, and lets you take a session over and type into it for a better experience. 
 
 It is a personal tool that runs on your own machine and talks to your own phone over your own
 network. It is not a hosted service and has no multi-user model: one shared secret, one herd.
@@ -18,7 +18,7 @@ network. It is not a hosted service and has no multi-user model: one shared secr
   resting ones stay on the board rather than being hidden.
 - **Permission prompts and questions on the phone.** The two things that halt an agent are the two
   things Crook is built to answer away from the desk.
-- **Control transfer.** A session is driven either at the desk (Herdr owns it) or from Crook, never
+- **Control transfer.** A session is driven either from herdr (Herdr owns it) or from Crook, never
   both. Handing it to Crook parks a standby screen in the Herdr pane; Enter there hands it back.
 - **A transcript with real tool detail** — diffs, commands, file reads — rather than a scrape of a
   terminal, wherever the provider gives Crook enough to build one.
