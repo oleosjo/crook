@@ -14,13 +14,11 @@ network. It is not a hosted service and has no multi-user model: one shared secr
 
 ## What it does
 
-- **A board of every agent**, sorted by what needs you. Stopped and asking agents come first,
-  resting ones stay on the board rather than being hidden.
-- **Permission prompts and questions on the phone.** The two things that halt an agent are the two
-  things Crook is built to answer away from the desk.
+- **Monitor your agents from your phone**
+- **Permission prompts and questions on the phone.**
 - **Control transfer.** A session is driven either from herdr (Herdr owns it) or from Crook, never
   both. Handing it to Crook parks a standby screen in the Herdr pane; Enter there hands it back.
-- **A transcript with real tool detail** — diffs, commands, file reads — rather than a scrape of a
+- **A transcript with real tool detail** — diffs, commands, file reads rather than a scrape of a
   terminal, wherever the provider gives Crook enough to build one.
 - **A terminal**, at the phone's size, for the things a chat cannot do.
 - **Push notifications** when an agent stops and needs you.
