@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Crook</title>
+  <!--
+   * Maskable variant: the launcher may crop this to a circle, so the mark is
+   * scaled down to sit inside the 80%-diameter safe zone. Everything outside it
+   * is background that can be eaten without losing the crook.
+   -->
+  <defs>
+    <linearGradient id="crook-staff" x1="20" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7dd3fc" />
+      <stop offset="1" stop-color="#0284c7" />
+    </linearGradient>
+    <radialGradient id="crook-field" cx="32" cy="18" r="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14243d" />
+      <stop offset="1" stop-color="#020617" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" fill="url(#crook-field)" />
+  <g transform="translate(32 32) scale(0.66) translate(-32 -32)">
+    <path
+      d="M44 51 L44 25 A 12 12 0 1 0 23.5 33.5"
+      fill="none"
+      stroke="url(#crook-staff)"
+      stroke-width="7"
+      stroke-linecap="round"
+    />
+  </g>
+</svg>

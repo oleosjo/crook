@@ -1,0 +1,31 @@
+{
+  "name": "crook",
+  "description": "Watch and steer local coding agents from a phone.",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": "^20.19.0 || >=22.9.0"
+  },
+  "scripts": {
+    "predev:gateway": "pnpm --filter @crook/standby build",
+    "dev:gateway": "pnpm --filter @crook/gateway dev",
+    "dev:pwa": "pnpm --filter @crook/pwa dev",
+    "test": "pnpm -r test",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "check": "biome check .",
+    "check:write": "biome check --write .",
+    "knip": "knip",
+    "verify": "pnpm check && pnpm typecheck && pnpm test && pnpm build && pnpm knip && pnpm audit"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "knip": "^5.0.0",
+    "lefthook": "^1.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.7"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "name": "@crook/gateway",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "start": "tsx --env-file-if-exists=.env src/index.ts",
+    "gen:vapid": "web-push generate-vapid-keys --json",
+    "qr": "tsx --env-file-if-exists=.env src/qr.ts",
+    "test": "vitest run --passWithNoTests",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@crook/claude-runtime": "workspace:*",
+    "@crook/shared": "workspace:*",
+    "@crook/standby": "workspace:*",
+    "@hono/node-server": "^1.13.0",
+    "@hono/node-ws": "^1.0.4",
+    "@hono/zod-validator": "^0.9.0",
+    "better-sqlite3": "12.11.1",
+    "hono": "^4.6.0",
+    "node-pty": "^1.1.0",
+    "qrcode": "^1.5.4",
+    "web-push": "^3.6.0",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/web-push": "^3.6.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,25 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.env
+.env.*
+!.env.example
+!.env.*.example
+.DS_Store
+coverage/
+*.tsbuildinfo
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+apps/gateway/src/**/*.js
+
+# Per-checkout agent settings. Ignored here rather than relying on a global
+# ignore, because this file records the machine's own allowed commands and
+# those have carried the gateway secret in a curl line.
+.claude/settings.local.json
+
+# Design-system sync scratch, if it is ever set up again in a checkout.
+.ds-sync/
+ds-bundle/
+.design-sync/

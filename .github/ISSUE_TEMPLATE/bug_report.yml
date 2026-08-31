@@ -1,0 +1,43 @@
+name: Bug report
+description: Report reproducible behavior that is not working as intended.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Remove secrets, pairing URLs, transcripts, private paths, hostnames, and IP addresses.
+        Report security vulnerabilities through the Security tab instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Provide the smallest reliable sequence of steps.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Crook commit
+      placeholder: git rev-parse --short HEAD
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Sanitized environment
+      description: OS, Node, pnpm, Herdr, provider, phone/browser, and HTTP or HTTPS.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs
+      description: Include only the relevant output after removing all sensitive data.
+      render: shell

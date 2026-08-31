@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>Crook</title>
+  <!--
+    The launch mark: the same crook `CrookMark` draws in the header, on the same 24px grid, at the
+    same weight, in the go green rather than currentColor — and on nothing, so it can be composited
+    onto a field of any device's size. Not `icon.svg`: that one carries its own framing and palette
+    for a launcher to crop, and the launch screen is the app's own background, not a tile.
+  -->
+  <path
+    d="M16.5 19.1V9.4A4.5 4.5 0 1 0 8.8 12.6"
+    fill="none"
+    stroke="#7ee0a8"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

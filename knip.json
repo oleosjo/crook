@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    "apps/pwa": {
+      "entry": ["src/dev-ui.tsx", "src/sw.ts"]
+    }
+  }
+}

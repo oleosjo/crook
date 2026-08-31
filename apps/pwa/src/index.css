@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+/*
+ * The two faces the design is drawn in, self-hosted rather than fetched from a
+ * font CDN: this app is installed to a home screen and opened on a phone that
+ * may have no route to anything but the gateway, and a webfont that arrives
+ * only when the internet does is a design that only exists sometimes. Latin
+ * subsets, and only the weights actually used.
+ */
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/space-mono/latin-400.css";
+@import "@fontsource/space-mono/latin-700.css";
+
+/*
+ * The rig palette.
+ *
+ * Five greys for depth and five for text, then four colours that each mean one
+ * thing and are not spent on anything else:
+ *
+ *   go    Crook itself — ok, running, the primary action
+ *   stop  an agent is stopped and needs you. Nothing else is amber.
+ *   ask   a question, and read-only-at-the-desk
+ *   fail  something failed
+ *
+ * State is readable by shape before it is readable by colour — the glyph gutter
+ * on a row, the mark on a card — so none of these carry meaning alone.
+ */
+@theme {
+  --color-bg: #07090a; /* the screen */
+  --color-raise: #0b1012; /* docked surfaces, headers, footers */
+  --color-surface: #0e1214; /* cards, inputs */
+  --color-line: #1c2427; /* separator */
+  --color-border: #283135; /* card edge */
+  --color-edge: #35423f; /* edge of something you can press */
+
+  --color-text: #edf5f2;
+  --color-body: #c2cdd6;
+  --color-muted: #9aaba7;
+  --color-dim: #7b8d89;
+  --color-faint: #6d7f7b;
+
+  --color-go: #7ee0a8;
+  --color-stop: #e8c26a;
+  --color-ask: #8ca0eb;
+  --color-fail: #d4715a;
+
+  /* Read on the ask and fail tints, where the pure hue is too loud to set type in. */
+  --color-ask-text: #e6ecfb;
+  --color-fail-text: #e0a695;
+
+  /* Brighter than --color-text, for the one headline on a screen: a dock's question. */
+  --color-loud: #f2f8f6;
+  /* Assistant prose, a shade off --color-text so a wall of it does not glare. */
+  --color-prose: #dde8e4;
+  /* What sits behind a sheet. Dark enough to retire the screen, sheer enough to keep it. */
+  --color-scrim: rgb(3 5 6 / 0.72);
+
+  /* The terminal, which is not the app: its own ground, its own hairline, its own ink. */
+  --color-term: #050708;
+  --color-term-line: #182024;
+  --color-term-text: #b2c4bf;
+
+  /* The one bubble in the app: what you said, in Crook's own green-teal. */
+  --color-said: #16303a;
+  --color-said-text: #e3efeb;
+
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/*
+ * Every safe-area inset goes through these, never through a bare env() call.
+ * One place to reason about, and a dev page can override them to render exactly
+ * what a notched phone shows without needing the device.
+ */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /*
+   * What the software keyboard is covering, kept current by `useKeyboardInset`. Zero here so the
+   * surfaces that hold it are correct before the first measurement, and on anything without a
+   * visualViewport to measure.
+   */
+  --keyboard-inset: 0px;
+}
+
+/*
+ * The app shell paints the screen colour, but the document behind it is what
+ * shows before React mounts and wherever the app doesn't reach — overscroll
+ * gutters, the area under a rubber-banded scroll. Left to the UA that flashes
+ * white. Same colour as the manifest's background_color, so launch is seamless.
+ */
+html,
+body {
+  background-color: #07090a;
+  /* Native scrollbars and form controls follow the app instead of the UA light default. */
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * The iOS standalone bottom-gap fix, and the reason the shell is sized in
+ * percentages rather than `dvh`: on some cold launches from the Home Screen,
+ * `dvh` and percentage-derived viewport heights come back stale or short, and
+ * the shell ends above the bottom of the screen. `100vh` on `body` is correct
+ * here because standalone has no Safari toolbar to subtract.
+ *
+ * The chain that has to stay intact: body 100vh -> #root 100% -> shell 100%.
+ * Do not swap any link of it for dvh, `height: 100%` on body, `position: fixed`,
+ * or `-webkit-fill-available` — each of those brings the gap back.
+ */
+html,
+#root {
+  height: 100%;
+}
+
+body {
+  height: 100vh;
+  /* The document never scrolls; scrolling happens inside the shell. */
+  overflow: hidden;
+  /* No pull-to-refresh gap opening above the header in standalone. */
+  overscroll-behavior-y: none;
+}
+
+/*
+ * Scroll regions inside the app carry no scrollbar of their own — the lists and
+ * transcripts are longer than the screen, which is the point, and a gutter of
+ * chrome down the side of a 390px phone costs more than it says.
+ */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/*
+ * The one moving thing in the app, and it moves for one reason: an agent is mid-turn.
+ *
+ * Two frames, swapped: the lit half is on the right, then it is on the left. It does not sweep
+ * between them — a smooth arc is a spinner, and a spinner is what every other app puts on screen
+ * when it has nothing to say. This is the same mark the row shows at rest, flipping, which is
+ * what the agents' own status lines do with a character and what this replaced.
+ */
+@keyframes moon-flip {
+  50% {
+    transform: rotate(180deg);
+  }
+}
+
+.moon-flip {
+  animation: moon-flip 1.2s steps(1, end) infinite;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon-flip,
+  [class*="animate-[overlay-in"],
+  [class*="animate-[sheet-up"] {
+    animation: none;
+  }
+}
